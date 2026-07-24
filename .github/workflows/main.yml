@@ -1,0 +1,33 @@
+   
+const {test,expect} = require('@playwright/test');
+//const { openLoginPage } = require('./helpers');
+test ('EventHub login',async({page})=>
+
+{
+   // await openLoginPage(page);
+await page.goto("https://eventhub.rahulshettyacademy.com");
+await expect (page.getByPlaceholder ('you@email.com')).toBeVisible();
+
+// Playwright actions return promises and 
+// await prevents timing issues and flaky behavior
+
+
+
+    await expect (page.getByRole('button', { name: 'Sign In' })).toBeVisible();
+}
+
+);
+test ('Eventhub login with helper ', async({page})=>
+{
+    await page.goto(" https://eventhub.rahulshettyacademy.com ");
+    await expect(page.getByLabel('Password')).toBeVisible() ;
+
+    // Verify the URL contains /login
+    await expect(page).toHaveURL(/.*\/login/);
+
+    // Verify the page heading is visible
+    
+ 
+    await expect(page.getByRole('heading', { name: 'Sign in to EventHub' })).toBeVisible();
+
+});
